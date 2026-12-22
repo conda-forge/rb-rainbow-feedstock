@@ -1,0 +1,59 @@
+schema_version: 1
+
+context:
+  name: rainbow
+  version: "3.1.1"
+  ruby_min: "3.3"
+
+package:
+  name: rb-rainbow
+  version: ${{ version }}
+
+source:
+  url: https://rubygems.org/downloads/${{ name }}-${{ version }}.gem
+  sha256: 039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
+
+build:
+  number: 1
+  noarch: generic
+  script:
+    - gem install -N -l -V --norc --ignore-dependencies ${{ name }}-${{ version }}.gem
+    - gem unpack ${{ name }}-${{ version }}.gem
+
+requirements:
+  host:
+    - ruby ${{ ruby_min }}.*
+  run:
+    - ruby >=${{ ruby_min }}
+
+tests:
+  - package_contents:
+      files:
+        - share/rubygems/gems/${{ name }}-${{ version }}/lib/rainbow.rb
+        - share/rubygems/specifications/${{ name }}-${{ version }}.gemspec
+  - script:
+      - ruby -r rainbow -e 'exit 0'
+    requirements:
+      run:
+        - ruby ${{ ruby_min }}.*
+  - script:
+      - ruby -r rainbow -e 'exit 0'
+    requirements:
+      run:
+        - ruby 4.0.*
+
+about:
+  homepage: https://rubygems.org/gems/rainbow
+  license: MIT
+  license_file: ${{ name }}-${{ version }}/LICENSE
+  summary: Colorize printed text on ANSI terminals
+  documentation: https://www.rubydoc.info/gems/rainbow
+  repository: https://github.com/sickill/rainbow
+
+extra:
+  recipe-maintainers:
+    - bgruening
+    - sodre
+    - svengiegerich
+    - janjagusch
+    - conda-forge/ruby
